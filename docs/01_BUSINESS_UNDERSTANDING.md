@@ -40,8 +40,8 @@ Latitude 64 wants to use some planned GameProofer machine-learning solutions for
 | Objective | Proxy Evidence | Real-Data Requirement |
 |-----------|----------------|-----------------------|
 | Skill clustering | K-Means selects **K=4** with **silhouette=0.307** (`02_clustering_methodology.ipynb`) | ≥50 players × 50 throws with armSpeed/spin/wobble
-| Skill classification | Random Forest **test accuracy=0.957**, 5-fold CV **0.959 ± 0.009** (`03_classification_model.ipynb`) | ≥2,500 labeled throws for training + validation
-| Quality prediction | Regression proxy (predicting disc SPEED) reaches **R²=0.950**, **MAE=0.585**, **RMSE=0.797** (`04_quality_prediction.ipynb`) | Quality scores 1–5 with release metrics; target MAE <0.5
+| Skill classification | Not tested. A Random Forest recovers disc cluster labels made from the same features, which checks the pipeline only (`03_classification_model.ipynb`) | ≥2,500 labeled throws for training + validation |
+| Quality prediction | Not tested. The stand-in task (disc SPEED from dimensions) reaches R²=0.950, MAE=0.585, RMSE=0.797 (`04_quality_prediction.ipynb`) | Quality scores 1–5 with release metrics; target MAE <0.5 |
 | Stakeholder communication | README (quickstart with reading order) and internal meeting notes finalized for professor review | Maintain the same structure when GameProofer data arrives
 
 ---

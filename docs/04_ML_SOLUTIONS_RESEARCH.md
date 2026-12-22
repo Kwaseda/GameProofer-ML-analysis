@@ -8,8 +8,8 @@ This document reframes the five GameProofer ML concepts for the professor review
 
 | Solution | Proxy evidence | GameProofer requirement | Priority |
 |----------|----------------|-------------------------|----------|
-| Skill clustering & classification | `02_clustering_methodology` + `03_classification_model` validate a 2-stage pipeline: **K=4** clusters (**silhouette=0.307**) and Random Forest **test accuracy=0.957**. | Throw-level metrics with player IDs, ≥2,500 labeled throws. | 1 (core feature) |
-| Throw quality prediction | `04_quality_prediction` validates the regression workflow (proxy target: disc `SPEED`) with **R²=0.950**, **MAE=0.585**, **RMSE=0.797** using dimensions + engineered ratios. | Release metrics + quality labels (1–5), ≥500 throws spanning skill levels. | 1 (real-time feedback) |
+| Skill clustering & classification | `02_clustering_methodology` + `03_classification_model` run a 2-stage pipeline on disc specs: K=4 clusters (silhouette=0.307), then a Random Forest that recovers those labels. This checks the code path, not skill prediction. | Throw-level metrics with player IDs, ≥2,500 labeled throws. | 1 (core feature) |
+| Throw quality prediction | `04_quality_prediction` runs the regression workflow on a stand-in target, disc `SPEED` (R²=0.950, MAE=0.585, RMSE=0.797) from dimensions and engineered ratios. Throw quality itself is untested. | Release metrics + quality labels (1–5), ≥500 throws spanning skill levels. | 1 (real-time feedback) |
 | Disc recommendation system | Content-based similarity can be implemented today using disc specs; collaborative filtering deferred. | Player-disc performance matrix and interaction history. | 2 (engagement/sales) |
 | Technique anomaly detection | Methodology documented (Isolation Forest per player) but untested due to missing time series. | Sequential throw data with timestamps and per-player baselines. | 2 (safety) |
 | Performance trend analysis | Design only (Prophet/ARIMA) because no temporal data exists. | Time-stamped throw history per player. | 3 (future enhancement) |
@@ -18,7 +18,7 @@ This document reframes the five GameProofer ML concepts for the professor review
 
 ## Solution 1: Skill clustering → classification
 
-- **Proxy implementation:** Notebook 02 clusters disc archetypes with **K=4** and **silhouette=0.307**; Notebook 03 trains a Random Forest classifier that recovers those labels with **test accuracy=0.957** and 5-fold CV **0.959 ± 0.009**.
+- **Proxy implementation:** Notebook 02 clusters disc archetypes with **K=4** and **silhouette=0.307**; Notebook 03 trains a Random Forest classifier that recovers those labels with test accuracy 0.957 and 5-fold CV 0.959 ± 0.009. The labels are K-Means clusters built from the same five flight numbers that the classifier reads, so this score shows that the cluster boundaries are easy to reproduce. It is not an independent test and it says nothing about player skill.
 - **Transfer to GameProofer:** aggregate player throws into profiles (efficiency, spin quality, release consistency) and rerun the same two-stage pipeline. Cluster profiles first, then train a supervised model to classify new players in real time.
 - **Success metrics:** ≥80 % accuracy on labeled throws; interpretable feature importance showing what differentiates each skill tier.
 

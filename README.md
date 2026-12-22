@@ -10,8 +10,8 @@ Because the proxy dataset is **specs-only** (no throws/players/timestamps/qualit
 
 - `01_exploratory_analysis.ipynb`: data audit, domain checks, correlation analysis, hypothesis tests.
 - `02_clustering_methodology.ipynb`: K-Means clustering with **K=4** and **silhouette=0.307** (+ PCA visualization).
-- `03_classification_model.ipynb`: Random Forest classifier with **test accuracy=0.957** and 5-fold CV **0.959 ± 0.009**.
-- `04_quality_prediction.ipynb`: regression proxy (predicting disc `SPEED`) with **R²=0.950**, **MAE=0.585**, **RMSE=0.797**.
+- `03_classification_model.ipynb`: a Random Forest recovers the K-Means cluster labels (test accuracy 0.957, 5-fold CV 0.959 ± 0.009). The labels are K-Means clusters built from the same five flight numbers that the classifier reads, so this score shows that the cluster boundaries are easy to reproduce. It is not an independent test and it says nothing about player skill.
+- `04_quality_prediction.ipynb`: predicts the manufacturer's `SPEED` rating from 10 physical dimension features (R² 0.950, MAE 0.585, RMSE 0.797 on 235 held-out discs). Rim width alone correlates 0.964 with SPEED over the full catalog, so a straight line on rim width would already explain about 93% of the variance. `SPEED` is a disc rating, not a measure of throw quality.
 
 All figures and intermediate datasets are written to `data/processed/` so that they can be reviewed in one directory for supporting evidence.
 
@@ -90,7 +90,7 @@ Suggested reading order (short complements to the notebooks):
 
 - **`01_exploratory_analysis.ipynb`** – Data audit, newline fix, summary statistics, correlation analysis.
 - **`02_clustering_methodology.ipynb`** – Feature scaling, elbow + silhouette search, PCA visualization, saved K-Means + scaler.
-- **`03_classification_model.ipynb`** – Random Forest classifier on cluster labels, evaluation metrics, confusion matrix, persisted model.
+- **`03_classification_model.ipynb`** – Random Forest that recovers the cluster labels (pipeline check, not an independent test).
 - **`04_quality_prediction.ipynb`** – Regression proxy predicting `SPEED`, residual diagnostics, saved regressor.
 
 Run notebooks in order (they assume outputs from previous steps). All dependencies are listed in `requirements.txt`.
@@ -99,20 +99,19 @@ Run notebooks in order (they assume outputs from previous steps). All dependenci
 
 ## Saved artifacts
 
-The `models/` directory contains joblib files for every trained estimator, plus feature manifests and scalers:
+The notebooks write models, scalers and feature lists to `models/` when you run them. Only `quality_feature_columns.json` and `quality_metrics.json` are committed. The files are:
 
 - `disc_cluster_model.pkl`, `disc_cluster_scaler.pkl`, `disc_cluster_features.pkl`
-- `skill_classifier.pkl`, `feature_scaler.pkl`
 - `quality_regressor.pkl`, `quality_feature_columns.json`, `quality_metrics.json`
 
-Use them for quick demos or to verify notebook outputs without re-training.
+Run the notebooks to create the `.pkl` files.
 
 ---
 
 ## Next steps with real GameProofer data
 
-The documentation spells out the throw-level dataset we need (player IDs, release metrics, quality labels, timestamps) and how we will extend these proofs-of-concept into production-ready solutions once Latitude 64 provides access.
+The documentation spells out the throw-level dataset we need (player IDs, release metrics, quality labels, timestamps) and how we will extend these proofs-of-concept into models on throw data once Latitude 64 provides access.
 
 ---
 
-*Last updated: 2025-12-19*
+*Last updated: 2026-12-22*

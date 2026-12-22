@@ -8,8 +8,8 @@
 
 1. Using the Kaggle disc catalog (specs-only), we validated the end-to-end workflow (EDA → clustering → classification → regression):
    - Clustering (Notebook 02): **K=4**, **silhouette=0.307**.
-   - Classification (Notebook 03): Random Forest **test accuracy=0.957**, 5-fold CV **0.959 ± 0.009**.
-   - Regression proxy (Notebook 04, predicting disc `SPEED`): Random Forest **R²=0.950**, **MAE=0.585**, **RMSE=0.797**.
+   - Classification (Notebook 03): a Random Forest recovers the cluster labels (test accuracy 0.957, 5-fold CV 0.959 ± 0.009). The labels are K-Means clusters built from the same five flight numbers that the classifier reads, so this score shows that the cluster boundaries are easy to reproduce. It is not an independent test and it says nothing about player skill.
+   - Regression (Notebook 04, disc `SPEED` from dimensions): R²=0.950, MAE=0.585, RMSE=0.797. Rim width alone correlates 0.964 with SPEED over the full catalog, so a straight line on rim width would already explain about 93% of the variance.
 2. These results are **methodology demos** (the proxy dataset has no throws/players). Production feasibility hinges on accessing throw-level data (≥2,500 labeled throws) with release metrics, quality scores, player IDs, timestamps, and disc identifiers.
 3. The recommended roadmap is: data acquisition → rerun EDA/validation templates → retrain models on real features/targets.
 
