@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Latitude 64 wants to use some planned GameProofer machine-learning solutions for their purposes, and to choose which approach better suits their tasks, we conduct a proxy study. Because that GameProofer dataset is not yet available due to some security and privacy reasons, we executed the proxy study using the Kaggle disc catalog. This document re-states the stakeholders, objectives, and success criteria after completing the proxy analysis.
+This study was prepared for a prospective collaboration with Latitude 64 around planned GameProofer machine-learning solutions. To help choose which approach would suit the tasks better, we conduct a proxy study. Because that GameProofer dataset is not yet available due to some security and privacy reasons, we executed the proxy study using the Kaggle disc catalog. This document re-states the stakeholders, objectives, and success criteria after completing the proxy analysis.
 
 ---
 

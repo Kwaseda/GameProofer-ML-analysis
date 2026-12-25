@@ -2,7 +2,7 @@
 
 ## Project summary
 
-This repository documents a forward-facing walkthrough of the GameProofer proof-of-concept for Latitude 64. The Kaggle “Disc Flight Numbers and Dimensions” catalog acts as a proxy for the throw-level GameProofer data that will ultimately be used in production.
+This repository documents a proof-of-concept for GameProofer, prepared for a prospective collaboration with Latitude 64. It is not a delivered product. The Kaggle “Disc Flight Numbers and Dimensions” catalog acts as a proxy for the throw-level GameProofer data that production use would need.
 
 Because the proxy dataset is **specs-only** (no throws/players/timestamps/quality labels), the goal is **methodology validation + clear data requirements**, not a final production model.
 
@@ -110,8 +110,8 @@ Run the notebooks to create the `.pkl` files.
 
 ## Next steps with real GameProofer data
 
-The documentation spells out the throw-level dataset we need (player IDs, release metrics, quality labels, timestamps) and how we will extend these proofs-of-concept into models on throw data once Latitude 64 provides access.
+The documentation spells out the throw-level dataset we would need (player IDs, release metrics, quality labels, timestamps) and how we would extend these proofs-of-concept into models on throw data if the collaboration goes ahead and that data becomes available.
 
 ---
 
-*Last updated: 2026-12-22*
+*Last updated: 2026-12-23*
