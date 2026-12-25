@@ -1,6 +1,6 @@
 # EDA Findings & ML Solution Feasibility
 
-This file summarizes what the **proxy notebooks (01–04)** establish for the GameProofer project. It is intentionally short; detailed reasoning, plots, and code live in the notebooks.
+This file summarizes what the **proxy notebooks (01–04)** show for the GameProofer study. It is intentionally short; detailed reasoning, plots, and code live in the notebooks.
 
 ---
 
@@ -9,7 +9,7 @@ This file summarizes what the **proxy notebooks (01–04)** establish for the Ga
 - The Kaggle dataset is a **disc catalog** (one row per mold). It has **no throws, no players, no timestamps, and no `quality` labels**.
 - Therefore:
   - We **can** validate the workflow: cleaning → EDA → clustering → classification → regression.
-  - We **cannot** claim final performance for real GameProofer features/targets until throw-level data is available.
+  - We **cannot** claim final performance for real GameProofer features/targets without throw-level data.
 
 ---
 
@@ -18,7 +18,7 @@ This file summarizes what the **proxy notebooks (01–04)** establish for the Ga
 | Theme | Evidence | Why it matters |
 |-------|----------|----------------|
 | Data type reality check | 1,175 disc specs (15 columns), not sensor logs. | Sets correct expectations for what is demo-able today. |
-| Basic data quality | No missing values; 1 domain exception flagged (`GLIDE=0`). | Cleaning/validation templates are ready for the real dataset. |
+| Basic data quality | No missing values; 1 domain exception flagged (`GLIDE=0`). | The cleaning and validation steps run end to end. |
 | Redundant features | Example: `SPEED` ↔ `RIM WIDTH (cm)` correlation **0.964**. | Informs feature selection and motivates engineered ratios in regression. |
 | Artifacts exported | Cleaned CSV, correlation heatmap, distribution plots, hypothesis test table. | Makes the analysis reproducible and easy to review. | 
 
@@ -34,20 +34,20 @@ This file summarizes what the **proxy notebooks (01–04)** establish for the Ga
 
 ---
 
-## What changes with real GameProofer data
+## What would change with throw data
 
 - **Inputs change:** flight numbers/dimensions → release metrics (e.g., armSpeed/spin/wobble/angles).
 - **Targets change:** proxy labels/`SPEED` → skill tiers and `quality` (1–5).
-- **New capabilities:** time series enables anomaly detection and trend tracking.
+- **New options:** time series would allow anomaly detection and trend tracking.
 
 ---
 
-## Next actions when throw-level data arrives
+## If throw-level data becomes available
 
 1. Re-run Notebook 01 templates on the new exports (validate ranges, missingness, correlations).
 2. Retrain the 2-stage pipeline (clustering → classifier) on player/throw features.
-3. Retrain regression to predict `quality` using release features; benchmark against the proxy evaluation structure.
+3. Retrain regression to predict `quality` using release features; reuse the same evaluation steps.
 
 ---
 
-*Last updated: 2025-12-15*
+*Last updated: 2026-12-25*

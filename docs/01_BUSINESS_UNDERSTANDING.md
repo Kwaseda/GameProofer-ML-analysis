@@ -1,17 +1,17 @@
-# Business Understanding – GameProofer proof-of-concept
+# Business Understanding: GameProofer feasibility study
 
 ## Purpose
 
-This study was prepared for a prospective collaboration with Latitude 64 around planned GameProofer machine-learning solutions. To help choose which approach would suit the tasks better, we conduct a proxy study. Because that GameProofer dataset is not yet available due to some security and privacy reasons, we executed the proxy study using the Kaggle disc catalog. This document re-states the stakeholders, objectives, and success criteria after completing the proxy analysis.
+I made this study for a prospective collaboration with Latitude 64 around planned GameProofer machine-learning features. The question was which approaches could suit the task and what data they would need. No GameProofer throw data was available, so I ran a proxy study on the Kaggle disc catalog. This document lists who the work could matter to, the objectives and the success criteria after the proxy analysis.
 
 ---
 
-## Stakeholders and goals
+## Who this could matter to
 
-- **Latitude 64 leadership** – confirm technical feasibility before committing engineering resources; understand data requirements and the staged roadmap.
-- **GameProofer product team** – review the methodology for skill classification, quality prediction, and recommendation features, and plan how those models will be integrated when throw data arrives.
-- **Players and coaches** – ultimately receive objective, real-time feedback that shortens the improvement cycle.
-- **Project study team (Me)** – demonstrate disciplined CRISP-DM execution, reproducible code, and professor-ready documentation.
+- **Latitude 64 and the GameProofer team**, if the collaboration goes ahead: is it technically feasible, and what data would it take?
+- **Players and coaches**, who would be the end users of throw feedback.
+- **Me**: practise a full CRISP-DM study with reproducible code and clear documentation.
+
 
 ---
 
@@ -19,19 +19,19 @@ This study was prepared for a prospective collaboration with Latitude 64 around 
 
 1. The original scope assumed access to throw-level metrics (armSpeed, spin, wobble, launch, nose, hyzer, quality ratings, timestamps).
 2. Data discovery confirmed only catalog-level information is available today (disc flight numbers and dimensions). No player identifiers, targets, or timestamps exist in the source file.
-3. We pivoted to a proof-of-concept track:
+3. I changed the scope to a proof of concept:
    - Cluster disc archetypes to mimic skill segmentation.
    - Train a classifier on those clusters to validate the two-stage pipeline.
    - Predict disc speed from physical dimensions as a regression proxy for quality prediction.
-4. Each notebook documents the adapted scope and preserves every artifact required to re-run the analysis when true GameProofer data is supplied.
+4. Each notebook documents the adapted scope and preserves every artifact needed to re-run the analysis on throw data, if it becomes available.
 
 ---
 
 ## Business objectives (proxy study)
 
 1. **Demonstrate methodology** – show that clustering, classification, and regression workflows execute cleanly and produce defensible metrics on the proxy dataset.
-2. **Quantify data requirements** – translate lessons from the catalog data into concrete throw-count targets for the GameProofer MVP and production phases.
-3. **Provide decision support** – equip the professor and Latitude 64 stakeholders with a structured narrative, saved artifacts, and a phased roadmap.
+2. **Quantify data requirements** – translate lessons from the catalog data into rough throw counts for a first version and for later use.
+3. **Support a decision** – describe the results, the limits and a possible order of work, so that someone could decide whether to continue.
 
 ---
 
@@ -42,7 +42,7 @@ This study was prepared for a prospective collaboration with Latitude 64 around 
 | Skill clustering | K-Means selects **K=4** with **silhouette=0.307** (`02_clustering_methodology.ipynb`) | ≥50 players × 50 throws with armSpeed/spin/wobble
 | Skill classification | Not tested. A Random Forest recovers disc cluster labels made from the same features, which checks the pipeline only (`03_classification_model.ipynb`) | ≥2,500 labeled throws for training + validation |
 | Quality prediction | Not tested. The stand-in task (disc SPEED from dimensions) reaches R²=0.950, MAE=0.585, RMSE=0.797 (`04_quality_prediction.ipynb`) | Quality scores 1–5 with release metrics; target MAE <0.5 |
-| Stakeholder communication | README (quickstart with reading order) and internal meeting notes finalized for professor review | Maintain the same structure when GameProofer data arrives
+| Communication | README with quickstart and reading order | Keep the same structure if throw data becomes available |
 
 ---
 
@@ -50,19 +50,19 @@ This study was prepared for a prospective collaboration with Latitude 64 around 
 
 | Risk | Impact | Mitigation |
 |------|--------|------------|
-| Delayed access to throw-level data | Slows MVP delivery | Continue refining proxy pipelines and finalize requirements to accelerate onboarding once data arrives | 
+| No access to throw-level data | The real tasks stay untested | Keep the proxy pipeline runnable and the data requirements written down |
 | Data quality gaps (missing quality labels, inconsistent metrics) | Reduces model accuracy | Apply the validated cleaning/validation steps captured in `src/preprocessing/clean_data.py` and Notebook 01 before modeling |
-| Stakeholder misalignment on priorities | Duplicated effort | Use the meeting notes and documentation map to keep the review order clear and confirm Solution 1 + Solution 2 remain the focus |
+| Unclear priorities | Duplicated effort | Agree first that Solution 1 and Solution 2 are the focus |
 
 ---
 
-## Next steps with real GameProofer data
+## If throw data becomes available
 
-1. Secure throw-level dataset (minimum 2,500 labeled throws) via NDA.
-2. Re-run the cleaning and EDA workflow (Notebook 01) on the new measurements, documenting any deviations from the proxy results.
-3. Retrain the clustering/classification/quality models with real features; compare metrics against the proxy baselines listed above.
-4. Package findings for Latitude 64 leadership with updated timelines and resource requests.
+1. Agree on access and confidentiality for a throw-level dataset (minimum 2,500 labeled throws).
+2. Re-run the cleaning and EDA workflow (Notebook 01) on the new measurements and note where they differ from the proxy results.
+3. Retrain the clustering, classification and quality models with real features. The proxy scores above are not a baseline for this, since the task is different.
+4. Report the results with updated time and resource needs.
 
 ---
 
-*Last updated: 2025-12-15*
+*Last updated: 2026-12-25*

@@ -1,17 +1,17 @@
 # GameProofer ML Feasibility Analysis
 
-**Purpose:** Translate the proxy notebooks (01–04) into an actionable plan for real throw-level data, clarify requirements, risks, and next steps.
+**Purpose:** Translate the proxy notebooks (01–04) into data requirements, risks and a possible plan for throw-level data. This was written for a prospective collaboration with Latitude 64. Nothing was delivered, and every target below is a target, not a result.
 
 ---
 
 ## Executive summary
 
-1. Using the Kaggle disc catalog (specs-only), we validated the end-to-end workflow (EDA → clustering → classification → regression):
+1. Using the Kaggle disc catalog (specs-only), I ran the end-to-end workflow (EDA → clustering → classification → regression):
    - Clustering (Notebook 02): **K=4**, **silhouette=0.307**.
    - Classification (Notebook 03): a Random Forest recovers the cluster labels (test accuracy 0.957, 5-fold CV 0.959 ± 0.009). The labels are K-Means clusters built from the same five flight numbers that the classifier reads, so this score shows that the cluster boundaries are easy to reproduce. It is not an independent test and it says nothing about player skill.
    - Regression (Notebook 04, disc `SPEED` from dimensions): R²=0.950, MAE=0.585, RMSE=0.797. Rim width alone correlates 0.964 with SPEED over the full catalog, so a straight line on rim width would already explain about 93% of the variance.
-2. These results are **methodology demos** (the proxy dataset has no throws/players). Production feasibility hinges on accessing throw-level data (≥2,500 labeled throws) with release metrics, quality scores, player IDs, timestamps, and disc identifiers.
-3. The recommended roadmap is: data acquisition → rerun EDA/validation templates → retrain models on real features/targets.
+2. These results are **methodology demos** (the proxy dataset has no throws/players). Whether this works for throws can only be tested with throw-level data (≥2,500 labeled throws) with release metrics, quality scores, player IDs, timestamps, and disc identifiers.
+3. If the work continues, the order would be: data acquisition → rerun EDA/validation templates → retrain models on real features/targets.
 
 ---
 
@@ -53,7 +53,7 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 | `topG` | Float | Peak G-force | Medium - power metric |
 | `quality` | Integer | Subjective rating (1-5) | Critical - target variable |
 
-**Critical insight:** The proxy dataset is specs-only. The throw-level schema below is the minimum needed to move from methodology validation to production models.
+**Critical insight:** The proxy dataset is specs-only. The throw-level schema above is my proposal for the minimum needed to test the ideas on throws.
 
 ---
 
@@ -80,7 +80,7 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 - Study `wobble` distribution - define "good" vs "bad" throw thresholds
 - Investigate correlations: `spin` vs `quality`, `wobble` vs `distance`
 
-**Implementation Status:** Methodology validated, ready for GameProofer data
+**Status:** the steps run on the disc catalog. They have not been tried on throw data.
 
 - H3: Turn varies by disc type (CONFIRMED)
 
@@ -117,7 +117,7 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 
 ## 3. ML Solutions Feasibility Assessment
 
-### Solution 1: Player Skill Classification (FULLY FEASIBLE)
+### Solution 1: Player Skill Classification (untested, needs throw data)
 
 **Original Design:** Cluster players by throw statistics → train classifier
 
@@ -130,7 +130,7 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
   - **Advanced:** High armSpeed, low wobble, consistent technique
   - **Elite:** High efficiency ratios, optimal angles, consistent quality
 
-**EDA Validation:** Our disc type clustering proved methodology works
+**From the proxy study:** the clustering code runs on disc types. It says nothing about players.
 
 **Data Requirements:**
 - Minimum 50 throws per player for reliable aggregation
@@ -139,19 +139,19 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 
 **Deliverable:** Classification model that assigns new players to skill groups
 
-**Business Value:**
+**Possible use:**
 - Personalized coaching recommendations
 - Progress tracking over time
 - Benchmark against skill peers
 
 ---
 
-### Solution 2: Throw Quality Prediction (FULLY FEASIBLE)
+### Solution 2: Throw Quality Prediction (untested, needs throw data)
 
 **Original Design:** Predict quality from release metrics (real-time feedback)
 
 **With GameProofer Data:**
-- **Target Variable:** `quality` (1-5 rating) EXISTS!
+- **Target Variable:** `quality` (1-5 rating), part of the planned schema
 - **Input Features:** armSpeed, spin, launch, nose, hyzer, wobble (available at release)
 - **Model:** Random Forest Regressor or XGBoost
 - **Physics-Informed Features:**
@@ -159,7 +159,7 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
   - `stability` = spin / (wobble + 1)
   - `technique_score` = weighted combination of angles
 
-**EDA Validation:** Correlation analysis methodology proven
+**From the proxy study:** the regression workflow runs on a stand-in target (disc `SPEED`).
 
 **Real-Time Inference:**
 - Sensor captures release metrics
@@ -171,14 +171,14 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 - MAE < 0.5 (average error less than half a quality point)
 - RMSE < 0.7
 
-**Business Value:**
+**Possible use:**
 - Instant coaching feedback
 - No need to wait for disc to land
 - Accelerated learning
 
 ---
 
-### Solution 3: Disc Recommendation System (FULLY FEASIBLE)
+### Solution 3: Disc Recommendation System (untested, needs throw data)
 
 **Original Design:** Hybrid recommender (collaborative + content-based)
 
@@ -188,13 +188,13 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 - Use `shotType` to group throws by disc model
 - Calculate average performance per disc
 - Recommend similar discs based on flight characteristics
-- **EDA Validation:** Disc type analysis proved this works
+- **From the proxy study:** the catalog has the specs this needs. No recommender was built.
 
 #### Approach B: Collaborative Filtering (Player-Disc Performance)
 - Build player-disc performance matrix
 - "Players like you performed well with these discs"
 - Matrix factorization (SVD) or ALS
-- **NEW CAPABILITY:** Only possible with throw-level data!
+- Only possible with throw-level data
 
 **Hybrid System:**
 1. Classify player skill level
@@ -206,14 +206,14 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 - Multiple players throwing multiple disc types
 - Performance outcomes (distance, quality) per player-disc pair
 
-**Business Value:**
-- Increase disc sales (personalized recommendations)
+**Possible use:**
+- Personalized disc recommendations
 - Reduce player frustration (right disc for skill level)
 - Data-driven product development
 
 ---
 
-### Solution 4: Anomaly Detection (FULLY FEASIBLE)
+### Solution 4: Anomaly Detection (untested, needs throw data)
 
 **Original Design:** Detect unusual throws (injury, fatigue, sensor errors)
 
@@ -227,21 +227,21 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 
 **Algorithm:** Isolation Forest or One-Class SVM
 
-**EDA Validation:** Distribution analysis showed how to identify outliers
+**From the proxy study:** nothing was tested here.
 
 **Use Cases:**
 1. **Injury Prevention:** "Your armSpeed dropped 15% - take a break"
 2. **Equipment QA:** "Sensor readings inconsistent - check calibration"
 3. **Performance Monitoring:** "Wobble increasing over session - fatigue detected"
 
-**Business Value:**
+**Possible use:**
 - Player health and safety
 - Equipment reliability
 - Training optimization
 
 ---
 
-### Solution 5: Performance Trend Analysis (with temporal data)
+### Solution 5: Performance Trend Analysis (untested, needs data over time)
 
 **Original Design:** Time series analysis of player improvement
 
@@ -260,18 +260,18 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 - Timestamps for temporal ordering
 - Minimum 3 months of data for trend detection
 
-**Business Value:**
+**Possible use:**
 - Quantify coaching effectiveness
 - Personalized training plans
 - Motivation through progress visualization
 
 ---
 
-## 4. NEW ML Opportunities Identified
+## 4. Other ideas
 
 ### Opportunity 6: Optimal Technique Discovery
 
-**Concept:** Use GameProofer data to discover optimal throwing techniques for each disc type
+**Concept:** Use throw data to find good throwing techniques for each disc type
 
 **Approach:**
 1. Filter to high-quality throws (quality ≥ 4)
@@ -279,16 +279,16 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 3. Identify "sweet spot" ranges per disc type
 4. Compare to low-quality throws to find critical differences
 
-**Example Output:**
+**Example output (made up, to show the format):**
 - "For Ballista (high-speed driver): optimal launch = 12-15°, nose = -2 to 0°, hyzer = 5-10°"
 - "For Explorer (fairway driver): optimal launch = 10-13°, nose = 0 to 2°, hyzer = 3-7°"
 
-**Business Value:**
+**Possible use:**
 - Evidence-based coaching guidelines
 - Disc-specific technique recommendations
 - Training program development
 
-**EDA Validation:** Our disc type analysis showed different discs have different characteristics
+**From the proxy study:** disc types differ in their rated specs.
 
 ---
 
@@ -306,7 +306,7 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 - Identify players ready to move up skill levels
 - Personalized practice focus: "Work on angle consistency"
 
-**Business Value:**
+**Possible use:**
 - Tournament readiness assessment
 - Targeted training recommendations
 - Mental game insights
@@ -323,24 +323,24 @@ Minimum data quality expectations: numeric ranges validated at ingest, no missin
 3. Find gaps in product line (missing optimal combinations)
 4. A/B test prototype discs with real players
 
-**Example Insights:**
+**Example insights (made up):**
 - "Players struggle with Ballista wobble - redesign rim for stability"
 - "Gap exists: need mid-speed disc with high glide and low fade"
 - "Explorer performs well across all skill levels - expand this line"
 
-**Business Value:**
+**Possible use:**
 - Data-driven R&D
 - Competitive advantage
 - Reduced product development risk
 
-**EDA Validation:** Our correlation analysis showed how to identify design relationships
+**From the proxy study:** disc dimensions correlate with rated speed.
 
 ---
 
-## 5. Data Requirements from Latitude 64
+## 5. Data that throw models would need
 
 ### Minimum Viable Dataset (MVP)
-For proof-of-concept, we need:
+For a proof of concept:
 
 | Requirement | Specification | Purpose |
 |-------------|---------------|---------|
@@ -355,13 +355,13 @@ For proof-of-concept, we need:
 **Total Dataset Size:** ~2,500 - 5,000 throws
 
 ### Ideal Dataset (Full Deployment)
-For production system:
+For a system in daily use:
 
 | Requirement | Specification | Purpose |
 |-------------|---------------|---------|
 | **Players** | 500-1,000 players | Robust models |
 | **Throws per Player** | 200-500 throws | Deep profiling |
-| **Disc Types** | All Latitude 64 models | Complete recommendation |
+| **Disc Types** | All models in the range | Complete recommendation |
 | **Time Period** | 6-12 months | Seasonal patterns |
 | **Additional Data** | Player demographics, tournament results | Enhanced insights |
 
@@ -380,7 +380,7 @@ Based on our EDA learnings:
 
 ## 6. Enhanced ML Opportunities with Additional Data
 
-### If Latitude 64 Can Provide Video Data
+### With video data
 
 **New Capability:** Computer vision analysis of throwing technique 
 
@@ -405,7 +405,7 @@ Based on our EDA learnings:
 - Action recognition (3D CNN, LSTM)
 - Correlate visual features with sensor data
 
-**Business Value:**
+**Possible use:**
 - Visual coaching feedback
 - Technique comparison (beginner vs elite)
 - Automated form analysis
@@ -414,7 +414,7 @@ Based on our EDA learnings:
 
 ---
 
-### If Latitude 64 Can Provide Tournament Data
+### With tournament data
 
 **New Capability:** Performance prediction and player profiling
 
@@ -434,22 +434,23 @@ Based on our EDA learnings:
    - Risk vs reward decision-making
    - Mental game indicators
 
-**Business Value:**
-- Professional player partnerships
-- Tournament sponsorship insights
-- Marketing case studies
+**Possible use:**
+- Preparation before a tournament
+- Choosing discs for a course
 
 **Feasibility:** MEDIUM (depends on data availability)
 
 ---
 
-## 7. Implementation Roadmap
+## 7. A possible roadmap
+
+None of this has started. It depends on the collaboration going ahead and on throw data. The months are rough estimates.
 
 ### Phase 1: Foundation (Months 1-2)
-**Goal:** Validate EDA learnings on real GameProofer data
+**Goal:** Check on throw data what the proxy study could not
 
 **Tasks:**
-1. Data acquisition from Latitude 64
+1. Get access to throw data
 2. Replicate EDA pipeline on throw-level data
 3. Data quality assessment and cleaning
 4. Hypothesis testing (5 hypotheses identified)
@@ -558,97 +559,33 @@ Based on our EDA learnings:
 
 ---
 
-## 9. Expected Outcomes & Business Value
+## 9. What it could be useful for
 
-### Quantifiable Benefits
+None of this was measured, so there are no numbers here.
 
-1. **Player Performance Improvement:**
-   - 15-20% faster skill progression (quality improvement)
-   - 10-15% increase in throw consistency
-   - 5-10% increase in average distance
-
-2. **Business Metrics:**
-   - 20-30% increase in disc sales (personalized recommendations)
-   - 40-50% reduction in product returns (right disc first time)
-   - 15-20% increase in GameProofer sensor sales
-
-3. **R&D Efficiency:**
-   - 30-40% faster product development cycles
-   - 50% reduction in prototype testing time
-   - Data-driven design decisions
-
-### Intangible Benefits
-
-1. **Brand Positioning:**
-   - Industry leader in data-driven disc golf
-   - Technology innovation reputation
-   - Professional player partnerships
-
-2. **Community Building:**
-   - Player engagement through data insights
-   - Social features (compare with friends)
-   - Gamification opportunities
-
-3. **Research Contributions:**
-   - Academic publications
-   - Conference presentations
-   - Open-source tools (with anonymized data)
+- Players: faster feedback on a throw, and a way to follow their own progress.
+- Coaches: a common way to describe technique and consistency.
+- Disc makers: throw data as one more input when recommending or designing discs.
 
 ---
 
-## 10. Conclusion & Recommendations
+## 10. Conclusion
 
-### Key Findings
+1. The workflow (cleaning, EDA, clustering, classification, regression) runs end to end on a public disc catalog.
+2. The five ideas are plausible but untested. The catalog has no throws, players or quality ratings, so it cannot show that any of them works.
+3. The useful result is the data specification: which fields to record for each throw, and at least 2,500 labeled throws for a first version.
 
-1. **All 5 original ML solutions are FULLY FEASIBLE** with GameProofer's throw-level data
-2. **3 additional high-value opportunities** identified (optimal technique, consistency scoring, disc design)
-3. **EDA methodology validated** - ready to apply to real data
-4. **Clear implementation roadmap** - 7-month timeline to full deployment
+### If the work continues
 
-### Immediate Next Steps
-
-1. **Schedule meeting with Latitude 64** to discuss:
-   - Data availability and access
-   - Confidentiality agreements
-   - Project timeline and resources
-   - Success metrics and KPIs
-
-2. **Prepare data request document** specifying:
-   - Minimum viable dataset requirements
-   - Data format and schema
-   - Quality standards
-   - Delivery timeline
-
-3. **Set up development environment:**
-   - Cloud infrastructure (AWS/GCP)
-   - ML pipeline tools (MLflow, DVC)
-   - Collaboration platform (GitHub)
-   - Documentation system
-
-### Recommendation to Latitude 64
-
-**Start with Phase 1 (Foundation)** using MVP dataset:
-- Low risk, high learning
-- Validates approach before major investment
-- Builds trust and demonstrates value
-- 2-month timeline to first insights
-
-**Then expand to Phase 2 (MVP Models):**
-- Focus on highest-value solutions first
-- Throw quality prediction (immediate player value)
-- Player skill classification (coaching applications)
-- 4-month timeline to working prototypes
-
-**Success will unlock Phase 3 & 4:**
-- Full solution suite
-- Production deployment
-- Continuous improvement
+1. Agree on data access, confidentiality and what counts as success.
+2. Start with Phase 1 on a small dataset and test the five hypotheses in section 2.
+3. Go on to throw quality and player skill only if the data holds up.
 
 ---
 
 ## Appendix A: Comparison - Kaggle Data vs GameProofer Data
 
-| Aspect | Kaggle Disc Catalog | GameProofer Throw Data |
+| Aspect | Kaggle Disc Catalog | GameProofer Throw Data (planned) |
 |--------|---------------------|------------------------|
 | **Granularity** | Disc model level | Individual throw level |
 | **Rows** | 1,175 disc models | Potentially 100,000+ throws |
@@ -657,9 +594,9 @@ Based on our EDA learnings:
 | **Performance Metrics** | No | Yes (distance, quality) |
 | **Technique Data** | No | Yes (angles, spin, wobble) |
 | **Temporal Data** | No | Yes (timestamps) |
-| **ML Feasibility** | Limited (content-based only) | Full (all 5 solutions + more) |
+| **What can be tested** | The workflow, content-based similarity | The five ideas above |
 
-**Conclusion:** GameProofer data is a GAME CHANGER for ML possibilities.
+**Conclusion:** the ideas in this document can only be tested with throw data.
 
 ---
 
@@ -747,8 +684,8 @@ print(f"Launch angle varies by disc: F={f_stat:.3f}, p={p:.4f}")
 
 ---
 
-*Last updated: 2025-11-29*
+*Last updated: 2026-12-25*
 
 </details>
 
-*Last updated: 2025-12-15*
+*Last updated: 2026-12-25*

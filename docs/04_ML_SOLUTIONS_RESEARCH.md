@@ -1,6 +1,6 @@
 # ML Solutions – Research & Implementation Guide
 
-This document reframes the five GameProofer ML concepts for the professor review. It captures the current proxy evidence, required datasets, and implementation priorities now that the Kaggle disc catalog is our only available source.
+This document describes five ML ideas for GameProofer: what the proxy data shows, what data each idea needs, and which to try first. The Kaggle disc catalog was the only data available.
 
 ---
 
@@ -19,19 +19,19 @@ This document reframes the five GameProofer ML concepts for the professor review
 ## Solution 1: Skill clustering → classification
 
 - **Proxy implementation:** Notebook 02 clusters disc archetypes with **K=4** and **silhouette=0.307**; Notebook 03 trains a Random Forest classifier that recovers those labels with test accuracy 0.957 and 5-fold CV 0.959 ± 0.009. The labels are K-Means clusters built from the same five flight numbers that the classifier reads, so this score shows that the cluster boundaries are easy to reproduce. It is not an independent test and it says nothing about player skill.
-- **Transfer to GameProofer:** aggregate player throws into profiles (efficiency, spin quality, release consistency) and rerun the same two-stage pipeline. Cluster profiles first, then train a supervised model to classify new players in real time.
-- **Success metrics:** ≥80 % accuracy on labeled throws; interpretable feature importance showing what differentiates each skill tier.
+- **With throw data:** aggregate player throws into profiles (efficiency, spin quality, release consistency) and rerun the same two-stage pipeline. Cluster profiles first, then train a supervised model to classify new players in real time.
+- **Target, not a result:** ≥80 % accuracy on labeled throws; interpretable feature importance showing what differentiates each skill tier.
 
 ## Solution 2: Throw quality prediction
 
 - **Proxy implementation:** Notebook 04 predicts disc `SPEED` from dimensions using engineered ratios (`rim_width_to_diameter`, `rim_depth_to_diameter`, `inside_to_outer_diameter`). Performance: **R²=0.950**, **MAE=0.585**, **RMSE=0.797**, residual mean ≈0.010.
-- **Transfer to GameProofer:** swap disc features for release metrics (armSpeed, spin, wobble, launch, nose, hyzer). Reuse engineered indicators (e.g., `lift_indicator = spin × launch`, `stability = spin / (wobble + 1)`).
-- **Success metrics:** R² ≥ 0.70, MAE ≤ 0.50 quality points, inference <10 ms so coaches receive feedback before the disc lands.
+- **With throw data:** swap disc features for release metrics (armSpeed, spin, wobble, launch, nose, hyzer). Reuse engineered indicators (e.g., `lift_indicator = spin × launch`, `stability = spin / (wobble + 1)`).
+- **Target, not a result:** R² ≥ 0.70, MAE ≤ 0.50 quality points, inference <10 ms so coaches receive feedback before the disc lands.
 
 ## Solution 3: Disc recommendation system
 
 - **Current capability:** Run a content-based recommender now using the cleaned disc catalog; surface “similar molds” based on normalized flight numbers and dimensions. Provide interpretable rationale (e.g., “matches your preferred speed range but slightly more overstable”).
-- **Future hybrid design:** add collaborative filtering (matrix factorization or neural CF) once GameProofer collects player-disc interactions. Weighting example: 60 % collaborative + 40 % content-based to balance personalization and explainability.
+- **Future hybrid design:** add collaborative filtering (matrix factorization or neural CF) if player-disc interactions are collected. Weighting example: 60 % collaborative + 40 % content-based to balance personalization and explainability.
 - **Data requirement:** ≥5 discs per player with tracked outcomes (distance, quality or satisfaction rating).
 
 ## Deferred solutions (pending temporal data)
@@ -39,31 +39,33 @@ This document reframes the five GameProofer ML concepts for the professor review
 1. **Technique anomaly detection** – Isolation Forest or autoencoder per player to flag deviations in release vectors. Needs ≥50 sequential throws per session with timestamps.
 2. **Performance trend analysis** – Prophet/ARIMA/Kalman filtering on rolling metrics (distance, quality, consistency). Requires monthly time series per athlete.
 
-The methodology for both is stubbed out in this document so the pipeline can resume as soon as longitudinal data is supplied.
+The methodology for both is stubbed out in this document so it can be picked up if data over time becomes available.
 
 ---
 
-## Implementation priorities & checkpoints
+## Possible order of work
+
+Only Phase 0 is done. The other phases depend on throw data.
 
 | Phase | Focus | Key deliverables |
 |-------|-------|------------------|
 | Phase 0 (proxy complete) | Validate methodology | Notebooks 01–04, cleaned documentation, saved models. |
 | Phase 1 | Acquire throw-level dataset (≥2,500 throws) and rerun EDA/cleaning. | Updated `data/processed/`, refreshed Notebook 01 visuals. |
 | Phase 2 | Retrain skill clustering/classification and quality regression with real metrics. | New metrics package, confusion matrix, regression diagnostics, serialized estimators. |
-| Phase 3 | Implement hybrid recommendation + anomaly detection. | Service design, evaluation on pilot cohort, stakeholder demo. |
+| Phase 3 | Implement hybrid recommendation + anomaly detection. | Service design, evaluation on a small group of players, a demo. |
 
-Success gating is summarized in `docs/05_GAMEPROOFER_ML_FEASIBILITY_ANALYSIS.md` and the accompanying professor meeting notes. 
+The data needs and targets are in `docs/05_GAMEPROOFER_ML_FEASIBILITY_ANALYSIS.md`.
 
 ---
 
-## Next steps
+## If throw data becomes available
 
-1. Finalize data-sharing agreement so throw-level files can be ingested into the documented pipeline.
+1. Agree on data sharing.
 2. Re-run Notebook 01 on the new exports; update this document with actual dataset statistics (feature bounds, missingness, correlations).
 3. Retrain Notebooks 02–04 with real metrics and quality labels; update success criteria and plots.
-4. Extend the recommendation prototype to accept player profiles once interaction data is available.
+4. Build the content-based recommender, then add player profiles if interaction data becomes available.
 5. Revisit anomaly/trend solutions after temporal data is confirmed.
 
 ---
 
-*Last updated: 2025-12-15*
+*Last updated: 2026-12-25*

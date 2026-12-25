@@ -12,7 +12,7 @@
 - **Shape (raw):** **1,175 rows × 15 columns** (3 categorical, 12 numeric)
 - **Cleaned output:** `data/processed/disc_golf_cleaned.csv` (same columns + `DISC_TYPE_CLEAN` for consistent grouping)
 
-Because this is catalog data, not GameProofer throw logs, we use it to validate methodology only. The structure and quality checks described below will be reused when true throw-level data is delivered.
+Because this is catalog data, not GameProofer throw logs, we use it to validate methodology only. The structure and quality checks described below could be reused if throw-level data becomes available.
 
 ---
 
@@ -33,7 +33,7 @@ Because this is catalog data, not GameProofer throw logs, we use it to validate 
 - `FADE` min/max: **0 – 6**, mean **2.01**
 - Geometry is tightly constrained (e.g., `DIAMETER (cm)` mean **21.30**, std **0.33**), which matters for downstream feature selection.
 
-These numbers provide sanity checks and benchmark the code that will later run on GameProofer metrics.
+These numbers are sanity checks for the cleaning code.
 
 ---
 
@@ -46,7 +46,7 @@ These numbers provide sanity checks and benchmark the code that will later run o
 | `RIM DEPTH (cm)` ↔ `RIM DEPTH / DIAMETER RATION (%)` | **0.982** | derived ratios can dominate unless you control multicollinearity |
 | `TURN` ↔ `STABILITY` | **0.835** | stability metadata is closely tied to the turn rating |
 
-The correlation plot produced in `01_exploratory_analysis.ipynb` is a direct template for analyzing sensor metrics once throw data arrives.
+The correlation plot produced in `01_exploratory_analysis.ipynb` could be reused for sensor metrics if throw data becomes available.
 
 ---
 
@@ -75,8 +75,8 @@ The correlation plot produced in `01_exploratory_analysis.ipynb` is a direct tem
 - `data/processed/skewed_feature_violins_z_score.png`
 - `data/processed/hypothesis_test_results.csv`
 
-This completes CRISP-DM Phase 2 for the proxy study and primes the pipeline for real GameProofer sensor data.
+This completes CRISP-DM Phase 2 for the proxy study.
 
 ---
 
-*Last updated: 2025-12-15*
+*Last updated: 2026-12-25*

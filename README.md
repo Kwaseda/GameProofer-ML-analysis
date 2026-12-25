@@ -1,8 +1,8 @@
-# GameProofer ML Proof-of-Concept
+# GameProofer: ML feasibility study
 
 ## Project summary
 
-This repository documents a proof-of-concept for GameProofer, prepared for a prospective collaboration with Latitude 64. It is not a delivered product. The Kaggle “Disc Flight Numbers and Dimensions” catalog acts as a proxy for the throw-level GameProofer data that production use would need.
+A feasibility study I made for a prospective collaboration with Latitude 64 around GameProofer, a disc-golf sensor concept. Nothing was delivered to them, and no throw data was available. I used the public Kaggle “Disc Flight Numbers and Dimensions” catalog as a stand-in to test the workflow and to work out what data real throw models would need.
 
 Because the proxy dataset is **specs-only** (no throws/players/timestamps/quality labels), the goal is **methodology validation + clear data requirements**, not a final production model.
 
@@ -46,7 +46,7 @@ When executed, notebooks write intermediate outputs to `data/processed/` and per
 ## Repository structure
 
 ```
-GameProofer-sample/
+GameProofer-ML-analysis/
 ├── README.md
 ├── docs/
 │   ├── 01_BUSINESS_UNDERSTANDING.md
@@ -68,6 +68,7 @@ GameProofer-sample/
 │   ├── common/
 │   ├── data_loading/
 │   └── preprocessing/
+├── LICENSE
 ├── requirements.txt
 └── .gitignore
 ```
@@ -82,7 +83,7 @@ Suggested reading order (short complements to the notebooks):
 - `docs/02_DATA_UNDERSTANDING.md`: Kaggle catalog audit, data quality notes, cleaning steps.
 - `docs/03_EDA_FINDINGS_AND_ML_FEASIBILITY.md`: Summary of exploratory analysis and feasibility decisions.
 - `docs/04_ML_SOLUTIONS_RESEARCH.md`: Results-driven write-up for the five ML concepts.
-- `docs/05_GAMEPROOFER_ML_FEASIBILITY_ANALYSIS.md`: Proof-of-concept evidence + data requirements for real GameProofer integration.
+- `docs/05_GAMEPROOFER_ML_FEASIBILITY_ANALYSIS.md`: What the proxy results show, and the data that throw models would need.
 
 ---
 
@@ -108,10 +109,16 @@ Run the notebooks to create the `.pkl` files.
 
 ---
 
-## Next steps with real GameProofer data
+## If throw data becomes available
 
-The documentation spells out the throw-level dataset we would need (player IDs, release metrics, quality labels, timestamps) and how we would extend these proofs-of-concept into models on throw data if the collaboration goes ahead and that data becomes available.
+The docs describe the throw-level dataset this would need (player IDs, release metrics, quality labels, timestamps) and how the notebooks could be reused on it. That only happens if the collaboration goes ahead and such data becomes available.
 
 ---
 
-*Last updated: 2026-12-23*
+## License
+
+The code and text are under the MIT license, see `LICENSE`. The Kaggle dataset is not included here and has its own terms. GameProofer and Latitude 64 are names that belong to their owners, and this repository is not an official project of either.
+
+---
+
+*Last updated: 2026-12-25*
